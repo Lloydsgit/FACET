@@ -52,7 +52,7 @@ cd facet
 
 Open `http://localhost:12000`. Use `./start.sh --open` to launch the browser too, or `PORT=8080 ./start.sh` to change the port. `npm start` is equivalent.
 
-`start.sh` uses Node.js 18+ and `server.js`; if Node is missing it falls back to Python's static server. You can also run `python3 -m http.server 12000` directly, but the Node server is recommended.
+`start.sh` uses Node.js 18+ and `scripts/server.js`; if Node is missing it falls back to Python's static server. You can also run `python3 -m http.server 12000` directly, but the Node server is recommended.
 
 A `/healthz` endpoint returns `{"ok":true}`. The server only reads files from this folder, denies dotfiles such as `.git`, and does not proxy or collect any data.
 
@@ -145,7 +145,7 @@ vendor/face-api.js          face-api build (vladmandic fork)
 vendor/models/              TinyFaceDetector + full and compact 68-point landmark weights
 manifest.webmanifest        PWA metadata
 sw.js                       app-shell cache
-server.js                   zero-dependency local static server
+scripts/server.js           zero-dependency local static server
 start.sh                    one-command launcher, Node with Python fallback
 build.js                    copies the static app into dist/ for Vercel
 vercel.json                 Vercel build, output directory and fallback
