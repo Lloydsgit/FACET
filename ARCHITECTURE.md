@@ -28,6 +28,10 @@ After install, same-origin app files and the optional Google Fonts are the only 
 
 `start.sh` is the normal entry point. It runs the Node server, or falls back to `python3 -m http.server` when Node is not installed. `package.json` exposes `npm start` and `npm run start:open`.
 
+## Static build and Vercel
+
+Vercel does not run `server.js`. `npm run build` runs `build.js`, which copies `index.html`, `manifest.webmanifest`, `sw.js`, `assets/` and `vendor/` into `dist/` and duplicates `index.html` as `404.html`. `vercel.json` sets `dist` as the output directory and falls back to `index.html` for unknown paths after checking the filesystem. This keeps the local face models and service worker on the same origin without a serverless function.
+
 ## Main user flow
 
 1. Landing page (`#landing`) with account entry, method, preview, privacy and account CTA.
