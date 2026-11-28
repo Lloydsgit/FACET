@@ -1,0 +1,17 @@
+{
+  "name": "Facet — face & style analysis",
+  "short_name": "Facet",
+  "description": "A private, on-device face and style analysis with local accounts, progress history, outfit recommendations and skincare visuals, a printable report card and generated artwork.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["lifestyle", "health", "beauty"],
+  "icons": [
+    { "src": "assets/icon-192.png?v=17", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png?v=17", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon.svg?v=17", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
