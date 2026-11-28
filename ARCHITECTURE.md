@@ -4,7 +4,7 @@ This file records how the app works as of the current build: the runtime flow, t
 
 ## Runtime shape
 
-Facet is a static browser app with no build step and no server-side application logic. A small zero-dependency Node server, `server.js`, serves the files locally with correct MIME types, range requests and service-worker scope. `start.sh` launches it and falls back to Python's static server if Node is unavailable.
+Facet is a static browser app with no build step and no server-side application logic. A small zero-dependency Node server, `scripts/server.js`, serves the files locally with correct MIME types, range requests and service-worker scope. `start.sh` launches it and falls back to Python's static server if Node is unavailable.
 
 ```
 index.html
@@ -24,13 +24,15 @@ After install, same-origin app files and the optional Google Fonts are the only 
 
 ## Local server
 
-`server.js` is a dependency-free Node HTTP server. It serves only files under the project root, denies dotfiles, supports `GET` and `HEAD`, handles byte ranges for the hero video, sets `no-cache` on `index.html`, `sw.js` and the manifest, and returns `/healthz` as JSON. It listens on `0.0.0.0:12000` by default; override with `PORT` or `--port`.
+`scripts/server.js` is a dependency-free Node HTTP server. It serves only files under the project root, denies dotfiles, supports `GET` and `HEAD`, handles byte ranges for the hero video, sets `no-cache` on `index.html`, `sw.js` and the manifest, and returns `/healthz` as JSON. It listens on `0.0.0.0:12000` by default; override with `PORT` or `--port`.
 
 `start.sh` is the normal entry point. It runs the Node server, or falls back to `python3 -m http.server` when Node is not installed. `package.json` exposes `npm start` and `npm run start:open`.
 
 ## Static build and Vercel
 
-Vercel does not run `server.js`. `npm run build` runs `build.js`, which copies `index.html`, `manifest.webmanifest`, `sw.js`, `assets/` and `vendor/` into `dist/` and duplicates `index.html` as `404.html`. `vercel.json` sets `dist` as the output directory and falls back to `index.html` for unknown paths after checking the filesystem. This keeps the local face models and service worker on the same origin without a serverless function.
+Vercel does not run `scripts/server.js`. `npm run build` runs `build.js`, which copies `index.html`, `manifest.webmanifest`, `sw.js`, `assets/` and `vendor/` into `dist/` and duplicates `index.html` as `404.html`. `vercel.json` sets `dist` as the output directory and falls back to `index.html` for unknown paths after checking the filesystem. This keeps the local face models and service worker on the same origin without a serverless function.
+
+The local server must stay outside the repository root. Vercel treats a root `server.js` as an application entrypoint and can run it instead of the static output; the server then cannot see the static files and answers every path with its own `Not found`, which looks like a missing deployment.
 
 ## Main user flow
 

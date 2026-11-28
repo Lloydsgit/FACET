@@ -9,7 +9,7 @@ const os = require("node:os");
 const { spawn } = require("node:child_process");
 const { pipeline } = require("node:stream");
 
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, "..");
 const args = process.argv.slice(2);
 const PORT = Number(process.env.PORT || valueFor("--port") || 12000);
 const HOST = process.env.HOST || "0.0.0.0";

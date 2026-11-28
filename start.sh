@@ -8,7 +8,7 @@ if [ -z "${PORT:-}" ]; then
 fi
 
 if command -v node >/dev/null 2>&1; then
-  exec node server.js "$@"
+  exec node scripts/server.js "$@"
 fi
 
 if command -v python3 >/dev/null 2>&1; then
