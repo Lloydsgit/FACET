@@ -1,0 +1,14 @@
+{
+  "name": "facet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private, on-device face and style analysis",
+  "scripts": {
+    "start": "node server.js",
+    "start:open": "node server.js --open",
+    "health": "curl -fsS http://localhost:12000/healthz"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
