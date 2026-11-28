@@ -43,7 +43,7 @@ Because this is local-only, clearing site data removes the account. Anyone with 
 
 ## Run it
 
-There is no build step. The included server starts the app with the right MIME types, cache headers, range requests for the video, and service-worker scope:
+Local development needs no build step. The included server starts the app with the right MIME types, cache headers, range requests for the video, and service-worker scope:
 
 ```bash
 cd facet
@@ -57,6 +57,18 @@ Open `http://localhost:12000`. Use `./start.sh --open` to launch the browser too
 A `/healthz` endpoint returns `{"ok":true}`. The server only reads files from this folder, denies dotfiles such as `.git`, and does not proxy or collect any data.
 
 The camera requires a secure context. `localhost` counts as secure; on another device use HTTPS (or use the upload button, which works anywhere). Opening `index.html` as a `file://` URL will not load the models or the account module reliably, so use the server.
+
+## Deploy to Vercel
+
+The repository includes `vercel.json`. Vercel runs `npm run build`, and `build.js` copies the app shell, assets and local face models into `dist/`.
+
+```bash
+npm run build
+```
+
+Import the repository with the project root set to the repository root. Leave the output directory at the configured `dist`; do not point it at `public` or `build`. Vercel then serves the app at `/`, with unknown paths falling back to `index.html`.
+
+The Node server is for local use only. On Vercel the same files are served statically, so `/healthz` is local-only.
 
 ## Camera and shutter
 
@@ -135,7 +147,9 @@ manifest.webmanifest        PWA metadata
 sw.js                       app-shell cache
 server.js                   zero-dependency local static server
 start.sh                    one-command launcher, Node with Python fallback
-package.json                npm start scripts
+build.js                    copies the static app into dist/ for Vercel
+vercel.json                 Vercel build, output directory and fallback
+package.json                npm build and start scripts
 ARCHITECTURE.md             detailed runtime, data model and state notes
 ```
 

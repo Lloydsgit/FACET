@@ -4,6 +4,7 @@
   "private": true,
   "description": "A private, on-device face and style analysis",
   "scripts": {
+    "build": "node build.js",
     "start": "node server.js",
     "start:open": "node server.js --open",
     "health": "curl -fsS http://localhost:12000/healthz"
